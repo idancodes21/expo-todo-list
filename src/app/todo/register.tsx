@@ -23,7 +23,7 @@ type RegisterFormData = z.infer<typeof registerSchema>;
 
 const USER_KEY = "todo_user";
 
-const register = () => {
+const Register = () => {
   const router = useRouter();
   const [error, setError] = useState("");
 
@@ -193,4 +193,4 @@ const register = () => {
   );
 };
 
-export default register;
+export default Register;
