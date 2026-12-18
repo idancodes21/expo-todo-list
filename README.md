@@ -1,56 +1,111 @@
-# Welcome to your Expo app 👋
+# TODO — Task Manager App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A clean, clutter-free mobile todo app built with **React Native** and **Expo**. Create an account, log in, and keep all your tasks organized in one simple place.
 
-## Get started
+## Features
 
-1. Install dependencies
+- Onboarding screen introducing the app
+- User registration (full name, email, password)
+- Login with email and password
+- Personalized greeting on the home screen
+- Add new tasks
+- Mark tasks as completed
+- Delete tasks
+- Live task counter and progress ("1 of 1 tasks completed")
+- Friendly empty state when there are no tasks
 
-   ```bash
-   npm install
-   ```
+## Screenshots
 
-2. Start the app
+|                                    Onboarding                                     |                                   Register                                    |                                  Login                                  |
+| :-------------------------------------------------------------------------------: | :---------------------------------------------------------------------------: | :---------------------------------------------------------------------: |
+| <img src="./screenshots/01-onboarding.jpg" width="220" alt="Onboarding screen" /> | <img src="./screenshots/02-register.jpg" width="220" alt="Register screen" /> | <img src="./screenshots/03-login.jpg" width="220" alt="Login screen" /> |
 
-   ```bash
-   npx expo start
-   ```
+|                                          Empty State                                           |                                              Completed Task                                               |
+| :--------------------------------------------------------------------------------------------: | :-------------------------------------------------------------------------------------------------------: |
+| <img src="./screenshots/04-empty-tasks.jpg" width="220" alt="My Tasks screen with no tasks" /> | <img src="./screenshots/05-completed-task.jpg" width="220" alt="My Tasks screen with a completed task" /> |
 
-In the output, you'll find options to open the app in a
+### Walkthrough
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. **Onboarding** – "Get things done with TODO" introduces the app, with a Register button to get started.
+2. **Register** – New users sign up with their full name, email address and password. Existing users can jump to Sign In.
+3. **Login** – "Welcome Back!" screen with email, password and a Forgot Password link.
+4. **My Tasks (empty)** – A greeting, a task counter and an input to add your first task.
+5. **My Tasks (with a task)** – Tasks show their status, can be marked complete, and can be deleted with the trash button.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Tech Stack
 
-## Get a fresh project
+- [Expo](https://expo.dev/) / React Native
+- TypeScript
+- Expo Router (file-based navigation)
 
-When you're ready, run:
+<!-- Add or remove items to match your project: auth provider, backend, state management, etc. -->
+
+## Getting Started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (LTS)
+- npm or yarn
+- The **Expo Go** app on your phone, or an Android/iOS emulator
+
+### Installation
 
 ```bash
-npm run reset-project
+# Clone the repository
+git clone <your-repo-url>
+cd <your-project-folder>
+
+# Install dependencies
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Environment variables
 
-### Other setup steps
+If your app uses an auth or backend service, create a `.env` file in the project root:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```env
+# Example — replace with your own keys
+EXPO_PUBLIC_API_KEY=your_key_here
+```
 
-## Learn more
+### Run the app
 
-To learn more about developing your project with Expo, look at the following resources:
+```bash
+npx expo start
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Then:
 
-## Join the community
+- Scan the QR code with **Expo Go** (Android) or the Camera app (iOS)
+- Press `a` to open an Android emulator
+- Press `i` to open an iOS simulator
 
-Join our community of developers creating universal apps.
+## Project Structure
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```
+.
+├── app/                # Screens and routes (Expo Router)
+├── components/         # Reusable UI components
+├── constants/          # Theme colors and shared constants
+├── assets/             # Images and illustrations
+├── screenshots/        # App screenshots used in this README
+└── README.md
+```
+
+<!-- Adjust the folders above to match your actual structure. -->
+
+## Roadmap
+
+- [ ] Edit existing tasks
+- [ ] Due dates and reminders
+- [ ] Task categories / projects
+- [ ] Dark mode
+- [ ] Cloud sync
+
+## Contributing
+
+Contributions are welcome. Fork the repo, create a feature branch, and open a pull request.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
