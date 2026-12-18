@@ -20,7 +20,7 @@ const Dashboard = () => {
       const isAuthenticated = await AsyncStorage.getItem(AUTH_KEY);
 
       if (isAuthenticated !== "true") {
-        router.replace("/todo/login");
+        router.replace("/login");
         return;
       }
 

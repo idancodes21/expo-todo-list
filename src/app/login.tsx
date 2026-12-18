@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
   ActivityIndicator,
+  Image,
   Text,
   TextInput,
   TouchableOpacity,
@@ -13,17 +14,17 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { z } from "zod";
 
-const registerSchema = z.object({
-  fullName: z.string().min(2, "Name must be at least 2 characters"),
+const loginSchema = z.object({
   email: z.string().email("Please enter a valid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
-type RegisterFormData = z.infer<typeof registerSchema>;
+type LoginFormData = z.infer<typeof loginSchema>;
 
 const USER_KEY = "todo_user";
+const AUTH_KEY = "todo_is_authenticated";
 
-const Register = () => {
+const Login = () => {
   const router = useRouter();
   const [error, setError] = useState("");
 
@@ -31,72 +32,46 @@ const Register = () => {
     control,
     handleSubmit,
     formState: { errors, isSubmitting },
-  } = useForm<RegisterFormData>({
-    resolver: zodResolver(registerSchema),
+  } = useForm<LoginFormData>({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
-      fullName: "",
       email: "",
       password: "",
     },
   });
 
-  const onSubmit = async (data: RegisterFormData) => {
+  const onSubmit = async (data: LoginFormData) => {
     setError("");
+
     const existingUser = await AsyncStorage.getItem(USER_KEY);
-    if (existingUser) {
-      setError("User already exists");
+    if (!existingUser) {
+      setError("User doesn't exist");
       return;
     }
-    await AsyncStorage.setItem(USER_KEY, JSON.stringify(data));
-    router.replace("/todo/login");
+    const storedUser = JSON.parse(existingUser);
+    if (
+      data.email !== storedUser.email ||
+      data.password !== storedUser.password
+    ) {
+      setError("Invalid email or password");
+      return;
+    }
+    await AsyncStorage.setItem(AUTH_KEY, "true");
+    router.replace("/dashboard");
   };
-
   return (
     <SafeAreaView>
       <View className="rounded-full w-[200] h-[200] absolute top-[-90] left-[20] bg-[#8FE1D7]/45" />
-
       <View className="rounded-full w-[200] h-[200] relative top-[-90] left-[-50] bg-[#8FE1D7]/45" />
-
-      <View className="mb-10">
-        <Text className="font-bold text-2xl text-center">Welcome Onboard!</Text>
-
-        <Text className="font-bold text-xl text-center">
-          Lets help you in completing your tasks
-        </Text>
+      <Text className="font-bold text-3xl text-center relative top-[-80]">
+        Welcome Back!
+      </Text>
+      <View className="flex justify-center items-center top-[-70]">
+        <Image source={require("../../assets/images/todo-login.png")} />
       </View>
 
-      <View className="px-5">
-        {/* Full Name */}
-        <View className="mb-4">
-          <Text className="text-black font-medium mb-1.5">Full Name</Text>
-
-          <Controller
-            control={control}
-            name="fullName"
-            render={({ field: { onChange, onBlur, value } }) => (
-              <TextInput
-                className={`bg-white text-black px-4 py-3.5 rounded-xl ${
-                  errors.fullName
-                    ? "border-rose-500"
-                    : "border-gray-800 focus:border-[#62D2C3]"
-                }`}
-                placeholder="John Doe"
-                placeholderTextColor="#6B7280"
-                onBlur={onBlur}
-                onChangeText={onChange}
-                value={value}
-              />
-            )}
-          />
-
-          {errors.fullName && (
-            <Text className="text-rose-500 text-xs mt-1">
-              {errors.fullName.message}
-            </Text>
-          )}
-        </View>
-
-        {/* Email */}
+      {/* email */}
+      <View className="px-5 relative top-[-50]">
         <View className="mb-4">
           <Text className="text-black font-medium mb-1.5">Email Address</Text>
 
@@ -158,8 +133,10 @@ const Register = () => {
             </Text>
           )}
         </View>
+        <View className="flex items-end">
+          <Text className="text-bold text-[#62D2C3]">Forgot Password?</Text>
+        </View>
 
-        {/* Storage Error */}
         {error && (
           <Text className="text-rose-500 text-sm text-center mb-3">
             {error}
@@ -170,13 +147,13 @@ const Register = () => {
         <TouchableOpacity
           activeOpacity={0.8}
           disabled={isSubmitting}
-          onPress={handleSubmit(onSubmit)}
+          onPress={() => handleSubmit(onSubmit)()}
           className="bg-[#62D2C3] py-5 rounded-xl items-center flex-row justify-center mt-5"
         >
           {isSubmitting ? (
             <ActivityIndicator color="#121212" />
           ) : (
-            <Text className="text-[#121212] font-bold text-base">Register</Text>
+            <Text className="text-[#121212] font-bold text-base">Login</Text>
           )}
         </TouchableOpacity>
 
@@ -184,8 +161,8 @@ const Register = () => {
         <View className="flex flex-row gap-2 mt-3 justify-center">
           <Text className="font-bold">Already have an account?</Text>
 
-          <Link href="/todo/login">
-            <Text className="text-[#62D2C3]">Sign In</Text>
+          <Link href="/register">
+            <Text className="text-[#62D2C3]">Register</Text>
           </Link>
         </View>
       </View>
@@ -193,4 +170,4 @@ const Register = () => {
   );
 };
 
-export default Register;
+export default Login;
