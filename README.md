@@ -80,18 +80,6 @@ Then:
 - Press `a` to open an Android emulator
 - Press `i` to open an iOS simulator
 
-## Project Structure
-
-```
-.
-├── app/                # Screens and routes (Expo Router)
-├── components/         # Reusable UI components
-├── constants/          # Theme colors and shared constants
-├── assets/             # Images and illustrations
-├── screenshots/        # App screenshots used in this README
-└── README.md
-```
-
 <!-- Adjust the folders above to match your actual structure. -->
 
 ## Roadmap
